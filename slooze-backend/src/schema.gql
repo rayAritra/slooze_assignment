@@ -1,0 +1,157 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddPaymentInput {
+  holderName: String!
+  isDefault: Boolean! = false
+  last4: String!
+  type: PaymentType!
+}
+
+type AuthPayload {
+  accessToken: String!
+  user: User!
+}
+
+enum Country {
+  AMERICA
+  INDIA
+}
+
+input CreateOrderInput {
+  items: [OrderItemInput!]!
+  restaurantId: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type MenuItem {
+  category: String
+  description: String!
+  id: ID!
+  imageUrl: String
+  name: String!
+  price: Float!
+  restaurantId: String!
+}
+
+type Mutation {
+  addPaymentMethod(input: AddPaymentInput!): PaymentMethod!
+  cancelOrder(orderId: String!): Order!
+  checkout(orderId: String!, paymentMethodId: String!): Order!
+  createOrder(input: CreateOrderInput!): Order!
+  deletePaymentMethod(id: String!): Boolean!
+  login(input: LoginInput!): AuthPayload!
+  register(input: RegisterInput!): AuthPayload!
+  updatePaymentMethod(id: String!, input: UpdatePaymentInput!): PaymentMethod!
+}
+
+type Order {
+  country: Country!
+  createdAt: DateTime!
+  id: ID!
+  items: [OrderItem]
+  restaurant: Restaurant
+  restaurantId: String!
+  status: OrderStatus!
+  totalAmount: Float!
+  updatedAt: DateTime!
+  user: User
+  userId: String!
+}
+
+type OrderItem {
+  id: ID!
+  menuItem: MenuItem
+  menuItemId: String!
+  orderId: String!
+  price: Float!
+  quantity: Int!
+}
+
+input OrderItemInput {
+  menuItemId: String!
+  quantity: Int!
+}
+
+enum OrderStatus {
+  CANCELLED
+  CONFIRMED
+  PAID
+  PENDING
+}
+
+type PaymentMethod {
+  createdAt: DateTime!
+  holderName: String!
+  id: ID!
+  isDefault: Boolean!
+  last4: String!
+  type: PaymentType!
+  userId: String!
+}
+
+enum PaymentType {
+  CREDIT_CARD
+  DEBIT_CARD
+  UPI
+  WALLET
+}
+
+type Query {
+  me: User!
+  menuItems(restaurantId: String!): [MenuItem!]!
+  myOrders: [Order!]!
+  order(id: String!): Order!
+  paymentMethods: [PaymentMethod!]!
+  restaurant(id: String!): Restaurant
+  restaurants: [Restaurant!]!
+}
+
+input RegisterInput {
+  country: Country!
+  email: String!
+  name: String!
+  password: String!
+  role: Role!
+}
+
+type Restaurant {
+  country: Country!
+  cuisine: String!
+  id: ID!
+  imageUrl: String
+  menuItems: [MenuItem]
+  name: String!
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+input UpdatePaymentInput {
+  holderName: String
+  isDefault: Boolean
+  last4: String
+  type: PaymentType
+}
+
+type User {
+  country: Country!
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  name: String!
+  role: Role!
+}
